@@ -3,6 +3,7 @@ package com.example.accessingdatajpa.model;
 import com.example.accessingdatajpa.expections.EmailNotValidException;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -20,8 +21,8 @@ public class Customer {
     @Column(name = "email", unique = true)
     private String email;
 
-    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true, fetch =FetchType.LAZY)
-    private List<Incident> i;
+    @OneToMany(mappedBy = "c", cascade = CascadeType.ALL, orphanRemoval = true, fetch =FetchType.LAZY)
+    private List<Incident> i = new ArrayList<>();
 
     protected Customer() {}
 
@@ -33,9 +34,7 @@ public class Customer {
 
     @Override
     public String toString() {
-        return String.format(
-                "Customer[id=%d, firstName='%s', lastName='%s']",
-                id, firstName, lastName);
+        return String.format("Customer[id=%d, firstName='%s', lastName='%s']", id, firstName, lastName);
     }
 
     public Long getId() {
